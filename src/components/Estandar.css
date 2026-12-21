@@ -1,0 +1,275 @@
+/* ==========================================================================
+   ESTÁNDAR — Midnight Navy Precision
+   ========================================================================== */
+
+.estandar-header {
+  margin-bottom: 3rem;
+}
+
+/* Valores Grid */
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 3rem;
+}
+
+.valor-card {
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateY(30px) rotateX(10deg);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.valor-card.visible {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+
+.valor-card .lucien-card__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+  padding: 2rem 1.5rem;
+}
+
+.valor-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.valor-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(92, 156, 255, 0.3);
+}
+
+.valor-icon svg {
+  width: 28px;
+  height: 28px;
+  color: white;
+}
+
+.valor-number {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--border-subtle);
+  opacity: 0.5;
+}
+
+.valor-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.valor-title {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+.valor-description {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.valor-bottom {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.principio-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+}
+
+.principio-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 500;
+}
+
+.valor-accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0 0 11px 11px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-enter);
+}
+
+.valor-card:hover .valor-accent-line {
+  transform: scaleX(1);
+}
+
+/* Divisor Arquitectónico */
+.architectural-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 2.5rem 0 3.5rem;
+}
+
+.divider-line {
+  flex: 1;
+  max-width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+}
+
+.divider-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-glow) 100%);
+  box-shadow: 0 0 16px var(--accent-blue-glow);
+  flex-shrink: 0;
+}
+
+/* Institucionales Grid */
+.institucionales-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.institucional-card {
+  text-align: center;
+}
+
+.institucional-card .lucien-card__inner {
+  padding: 2.25rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.institucional-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  margin: 0 auto 1.25rem;
+  box-shadow: 0 8px 24px rgba(92, 156, 255, 0.3);
+}
+
+.institucional-icon svg {
+  width: 30px;
+  height: 30px;
+  color: white;
+}
+
+.institucional-title {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.institucional-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .valores-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .valor-card .lucien-card__inner {
+    min-height: 360px;
+    padding: 1.75rem 1.25rem;
+  }
+
+  .institucionales-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .institucional-card .lucien-card__inner {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .valores-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .valor-card .lucien-card__inner {
+    min-height: auto;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .valor-title {
+    font-size: 20px;
+  }
+
+  .valor-description {
+    font-size: 13px;
+  }
+
+  .architectural-divider {
+    margin: 2rem 0 3rem;
+  }
+
+  .divider-line {
+    max-width: 100px;
+  }
+
+  .institucionales-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .institucional-card .lucien-card__inner {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .institucional-title {
+    font-size: 18px;
+  }
+
+  .institucional-text {
+    font-size: 13px;
+  }
+}

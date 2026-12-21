@@ -1,0 +1,395 @@
+/* ==========================================================================
+   HERO — Midnight Navy Precision
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  overflow: hidden;
+  background: var(--bg-navy);
+}
+
+.hero-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 44, 0) 0%,
+    rgba(8, 13, 44, 0.3) 50%,
+    var(--bg-navy) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+.hero-layout {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.hero-copy {
+  animation: fadeIn 0.7s var(--ease-enter) forwards;
+  opacity: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1.75rem;
+}
+
+.lucien-dash {
+  width: 1px;
+  height: 2rem;
+  background-color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: clamp(2.75rem, 2.2rem + 4.2vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0 0 1.5rem;
+}
+
+.lucien-gradient-wipe {
+  background: linear-gradient(
+    to right,
+    #ffffff 20%,
+    #5c9cff 40%,
+    #5c9cff 60%,
+    #ffffff 80%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: lucien-shine 4.5s linear infinite;
+}
+
+@keyframes lucien-shine {
+  to { background-position: 200% center; }
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 2rem;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+.hero-pillars-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-navy-900);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+}
+
+.pillar-chip:hover {
+  border-color: var(--accent-blue);
+  background: rgba(92, 156, 255, 0.12);
+}
+
+.pillar-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.pillar-chip span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.lucien-btn--secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lucien-btn--secondary:hover {
+    background-color: rgba(92, 156, 255, 0.12);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 40px -5px rgba(92, 156, 255, 0.2);
+  }
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.hero-meta strong {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.meta-divider {
+  color: var(--border-subtle);
+}
+
+/* Indicador scroll centrado abajo */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  padding-bottom: 2rem;
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.6;
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+.scroll-mouse {
+  width: 24px;
+  height: 40px;
+  color: var(--accent-blue);
+  animation: mouseScroll 2s ease-in-out infinite;
+}
+
+@keyframes mouseScroll {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scroll-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue));
+  animation: lineProgress 2s ease-in-out infinite;
+}
+
+@keyframes lineProgress {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Ticker vertical monoespaciado */
+.lucien-ticker {
+  height: 1.4rem;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  max-width: 100%;
+}
+
+.lucien-ticker__track {
+  display: flex;
+  flex-direction: column;
+  animation: lucien-ticker-roll 9s var(--ease-lucien) infinite;
+}
+
+.lucien-ticker__track span {
+  height: 1.4rem;
+  line-height: 1.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Scroll progress indicator (esquina inferior derecha) */
+.lucien-scroll-progress {
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: clamp(3rem, 5vw, 4.5rem);
+  width: 1px;
+  height: 7.5rem;
+  background-color: var(--border-subtle);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.lucien-scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-blue);
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 0.1s linear;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .lucien-scroll-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    height: auto;
+    max-height: none;
+  }
+
+  .hero-content {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .lucien-ticker {
+    font-size: 0.72rem;
+    max-width: 100%;
+  }
+
+  .lucien-ticker__track span {
+    font-size: 0.72rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 480px) {
+  .lucien-ticker {
+    font-size: 0.56rem;
+  }
+
+  .lucien-ticker__track span {
+    font-size: 0.56rem;
+    white-space: nowrap;
+    text-overflow: unset;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .lucien-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lucien-ticker__track {
+    animation: none;
+  }
+  .lucien-gradient-wipe {
+    animation: none;
+    background-position: 0 center;
+  }
+}

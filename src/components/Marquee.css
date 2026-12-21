@@ -1,0 +1,162 @@
+/* ==========================================================================
+   MARQUEE — Midnight Navy Precision
+   ========================================================================== */
+
+.marquee-wrapper {
+  padding: 1.5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  flex-shrink: 0;
+}
+
+.marquee-item:hover {
+  color: var(--accent-blue);
+  opacity: 1;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 12px var(--accent-blue);
+  flex-shrink: 0;
+}
+
+/* Lista Editorial de Clientes - Vertical centrada */
+.clients-wall {
+  padding: 3rem 0;
+}
+
+.clients-list {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.client-row {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease;
+}
+
+.client-row:hover {
+  background-color: rgba(92, 156, 255, 0.06);
+}
+
+.client-row:last-child {
+  border-bottom: none;
+}
+
+.client-index {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-blue);
+  min-width: 48px;
+  text-align: right;
+  padding-right: 1.5rem;
+}
+
+.client-name {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  flex: 1;
+  padding: 0 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.client-row:hover .client-name {
+  color: var(--accent-blue);
+}
+
+.client-sector {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  padding-left: 1.5rem;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .marquee-item {
+    font-size: 12px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .marquee-wrapper {
+    padding: 1rem 0;
+  }
+
+  .marquee-item {
+    font-size: 11px;
+    gap: 8px;
+  }
+
+  .clients-wall {
+    padding: 2rem 0;
+  }
+
+  .client-row {
+    padding: 0.875rem 1rem;
+  }
+
+  .client-index {
+    font-size: 12px;
+    min-width: 40px;
+    padding-right: 1rem;
+  }
+
+  .client-name {
+    font-size: 16px;
+    padding: 0 1rem;
+  }
+
+  .client-sector {
+    font-size: 11px;
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .client-sector {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

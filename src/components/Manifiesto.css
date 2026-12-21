@@ -1,0 +1,155 @@
+/* ==========================================================================
+   MANIFIESTO — Midnight Navy Precision
+   ========================================================================== */
+
+.manifiesto-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* Declaración - 100% centrada */
+.manifiesto-declaration {
+  max-width: 72ch;
+  text-align: center;
+}
+
+.declaration-text {
+  margin-bottom: 3rem;
+}
+
+.declaration-text p {
+  margin: 0 0 1.5rem;
+}
+
+.declaration-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.declaration-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  width: 100%;
+}
+
+.signature-line {
+  width: 100%;
+  max-width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-blue-glow));
+}
+
+.signature-name {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.signature-role {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* KPIs en fila - 4 columnas desktop, 2 tablet, 1 móvil con glow lucien.com */
+.manifiesto-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 1rem;
+}
+
+.counter-card {
+  text-align: center;
+}
+
+.counter-card .lucien-card__inner {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.counter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-glow) 100%);
+  border-radius: 12px;
+}
+
+.counter-value {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.counter-suffix {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--accent-blue);
+  margin-left: 2px;
+}
+
+.counter-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .manifiesto-kpis {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .manifiesto-kpis {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .counter-card .lucien-card__inner {
+    padding: 1.5rem 1rem;
+  }
+
+  .counter-value {
+    font-size: 40px;
+  }
+
+  .counter-suffix {
+    font-size: 24px;
+  }
+
+  .declaration-text {
+    margin-bottom: 2rem;
+  }
+}

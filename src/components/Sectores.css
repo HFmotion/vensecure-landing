@@ -1,0 +1,456 @@
+/* ==========================================================================
+   SECTORES — Midnight Navy Precision
+   ========================================================================== */
+
+.sectores-header {
+  margin-bottom: 3rem;
+}
+
+.sectores-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 3rem;
+  padding: 0 12px;
+}
+
+.sector-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--bg-navy-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+.sector-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sector-tab:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.sector-tab:hover::before {
+  opacity: 0.05;
+}
+
+.sector-tab.active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, #7fa3ff 100%);
+  color: var(--bg-navy);
+  box-shadow: 0 4px 20px rgba(92, 156, 255, 0.3);
+}
+
+.sector-tab.active::before {
+  opacity: 0;
+}
+
+.tab-icon {
+  display: flex;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sector-tab:hover .tab-icon {
+  transform: scale(1.15);
+}
+
+.tab-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 0 0 9999px 9999px;
+  animation: indicatorPulse 2s ease-in-out infinite;
+}
+
+@keyframes indicatorPulse {
+  0%, 100% { width: 24px; opacity: 1; }
+  50% { width: 40px; opacity: 0.7; }
+}
+
+/* Panel */
+.sectores-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.panel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.lucien-btn--secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lucien-btn--secondary:hover {
+    background-color: rgba(92, 156, 255, 0.12);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 40px -5px rgba(92, 156, 255, 0.2);
+  }
+}
+
+.panel-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.55s var(--ease-accordion), padding 0.4s ease;
+}
+
+.panel-content.open {
+  max-height: 2000px;
+  padding: 2rem;
+}
+
+.panel-content.closed {
+  padding: 0 2rem;
+}
+
+/* Panel Sections */
+.panel-section {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.panel-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0 0 1.25rem;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-blue);
+  background: rgba(92, 156, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Riesgos */
+.risks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-navy-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.risk-item:hover {
+  border-color: var(--accent-blue);
+  background: rgba(92, 156, 255, 0.08);
+}
+
+.risk-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.risk-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Servicios */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.service-group {
+  padding: 1.25rem;
+  background: var(--bg-navy-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.service-group:hover {
+  border-color: var(--accent-blue);
+  background: rgba(92, 156, 255, 0.08);
+}
+
+.service-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.service-pilar {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--accent-blue);
+}
+
+.service-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: none;
+  letter-spacing: 0.05em;
+}
+
+.service-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.service-check {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Blueprint Summary */
+.blueprint-summary {
+  background: linear-gradient(135deg, rgba(92, 156, 255, 0.08) 0%, rgba(112, 137, 192, 0.05) 100%);
+  border: 1px solid var(--accent-blue);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.blueprint-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin: 0;
+  font-style: normal;
+}
+
+/* Panel CTA */
+.panel-cta {
+  text-align: center;
+  padding-top: 0.5rem;
+}
+
+.cta-note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  color: var(--text-secondary);
+  margin: 12px 0 0;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sectores-tabs {
+    gap: 8px;
+  }
+
+  .sector-tab {
+    padding: 12px 18px;
+  }
+
+  .tab-label {
+    font-size: 13px;
+  }
+
+  .panel-header {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .panel-content.open {
+    padding: 1.5rem;
+  }
+
+  .panel-content.closed {
+    padding: 0 1.5rem;
+  }
+
+  .risks-list {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sectores-header {
+    margin-bottom: 2rem;
+  }
+
+  .sectores-tabs {
+    padding: 0 8px;
+  }
+
+  .sector-tab {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .tab-icon {
+    display: none;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+  }
+
+  .panel-title-group {
+    width: 100%;
+  }
+
+  .panel-badge {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .panel-actions {
+    width: 100%;
+  }
+
+  .panel-actions .lucien-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .panel-content.open {
+    padding: 1.25rem;
+  }
+
+  .panel-content.closed {
+    padding: 0 1.25rem;
+  }
+
+  .panel-section-title {
+    font-size: 16px;
+  }
+
+  .risk-item {
+    padding: 12px 14px;
+  }
+
+  .service-group {
+    padding: 1rem;
+  }
+
+  .blueprint-summary {
+    padding: 1.25rem;
+  }
+
+  .blueprint-text {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator {
+    animation: none;
+  }
+}

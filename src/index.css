@@ -1,0 +1,625 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MIDNIGHT NAVY PRECISION — Design Tokens (Referencia: lucien.com)
+   ========================================================================== */
+
+:root {
+  /* === Paleta Base Midnight Navy === */
+  --bg-navy: #080d2c;
+  --bg-navy-elevated: #0b1236;
+  --bg-navy-900: #151e41;
+
+  /* === Superficies de Tarjetas y Bordes Degradados 1px === */
+  --surface-card-top: #1d2242;
+  --surface-card-bottom: #090e2d;
+  --surface-faq-bottom: #0c1130;
+  --border-grad-top: #505daa;
+  --border-grad-bottom: #0c133d;
+  --border-subtle: #3d5181;
+
+  /* === Acento Único y Estados === */
+  --accent-blue: #5c9cff;
+  --accent-blue-border: rgba(122, 162, 255, 0.85);
+  --accent-blue-glow: rgba(91, 140, 255, 0.35);
+  --accent-blue-inset: rgba(91, 140, 255, 0.12);
+  --status-allow: #7fa3ff;
+  --status-block: #db4d4d;
+
+  /* === Tintas y Contraste === */
+  --text-primary: #ffffff;
+  --text-secondary: #7089c0;
+  --pill-sand: #ece8e2;
+  --btn-hover-bg: #ccd5e5;
+
+  /* === Tipografía === */
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* === Curvas de Movimiento (Auditadas en Lucien) === */
+  --ease-lucien: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-accordion: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  /* === Tailwind v4 Theme Mapping === */
+  --color-bg-navy: var(--bg-navy);
+  --color-bg-navy-elevated: var(--bg-navy-elevated);
+  --color-bg-navy-900: var(--bg-navy-900);
+  --color-surface-card-top: var(--surface-card-top);
+  --color-surface-card-bottom: var(--surface-card-bottom);
+  --color-border-grad-top: var(--border-grad-top);
+  --color-border-grad-bottom: var(--border-grad-bottom);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-border: var(--accent-blue-border);
+  --color-accent-blue-glow: var(--accent-blue-glow);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-pill-sand: var(--pill-sand);
+}
+
+@theme {
+  /* Colores Midnight Navy Precision */
+  --color-bg-navy: var(--bg-navy);
+  --color-bg-navy-elevated: var(--bg-navy-elevated);
+  --color-bg-navy-900: var(--bg-navy-900);
+  --color-surface-card-top: var(--surface-card-top);
+  --color-surface-card-bottom: var(--surface-card-bottom);
+  --color-border-grad-top: var(--border-grad-top);
+  --color-border-grad-bottom: var(--border-grad-bottom);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-blue-border: var(--accent-blue-border);
+  --color-accent-blue-glow: var(--accent-blue-glow);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-pill-sand: var(--pill-sand);
+
+  /* Tipografía */
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* Animaciones personalizadas */
+  --animate-fade-in: fadeIn 0.7s var(--ease-enter) forwards;
+  --animate-slide-up: slideUp 0.7s var(--ease-enter) forwards;
+  --animate-counter: counter 2s var(--ease-enter) forwards;
+  --animate-shine: lucien-shine 4.5s linear infinite;
+  --animate-ticker: lucien-ticker-roll 9s var(--ease-lucien) infinite;
+  --animate-beam: lucien-beam-travel 3.4s linear infinite;
+}
+
+/* ==========================================================================
+   BASE LAYER
+   ========================================================================== */
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis maneja el scroll suave */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html, body, .section-lucien {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-navy);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  h1 { font-size: clamp(2.75rem, 2.2rem + 4.2vw, 6.5rem); }
+  h2 { font-size: clamp(2rem, 1.5rem + 2.5vw, 4.25rem); }
+  h3 { font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem); }
+
+  .font-mono { font-family: var(--font-mono); }
+  .font-body { font-family: var(--font-body); }
+  .font-heading { font-family: var(--font-heading); }
+}
+
+/* ==========================================================================
+   UTILITIES — Componentes visuales core (Lucien-style)
+   ========================================================================== */
+
+@layer utilities {
+  /* Contenedor centrado simétrico */
+  .container-lucien {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section-lucien {
+    position: relative;
+    padding-block: clamp(5rem, 9vw, 8.5rem);
+  }
+
+  /* Cabecera centrada obligatoria (columna vertebral) */
+  .section-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.75rem;
+    margin-inline: auto;
+    margin-bottom: clamp(3rem, 5vw, 4.5rem);
+    max-width: 72ch;
+  }
+
+  /* Eyebrow cuadrado con borde fino */
+  .lucien-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-navy);
+    color: var(--accent-blue);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1;
+    text-transform: none;
+  }
+
+  /* Conector vertical luminoso */
+  .lucien-dash {
+    width: 1px;
+    height: 2rem;
+    background-color: var(--accent-blue);
+    flex-shrink: 0;
+  }
+
+  /* Tipografía hero con barrido de degradado */
+  .lucien-gradient-wipe {
+    background: linear-gradient(
+      to right,
+      #ffffff 20%,
+      #5c9cff 40%,
+      #5c9cff 60%,
+      #ffffff 80%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: var(--animate-shine);
+  }
+
+  /* Halo atmosférico Hero (CSS puro) */
+  .lucien-hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 85% 55% at 50% 62%, rgba(92, 156, 255, 0.34) 0%, rgba(21, 30, 65, 0.25) 45%, transparent 72%),
+      radial-gradient(ellipse 60% 30% at 50% 68%, rgba(255, 255, 255, 0.22) 0%, transparent 65%);
+  }
+
+  /* Tarjeta con borde degradado 1px EXACTO y halo activo estilo Lucien */
+  .lucien-card {
+    position: relative;
+    padding: 1px; /* Borde EXACTO de 1px — no tocar */
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--border-grad-top) 0%, var(--border-grad-bottom) 100%);
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+  }
+
+  .lucien-card__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 11px;
+    background: linear-gradient(180deg, var(--surface-card-top) 0%, var(--surface-card-bottom) 100%);
+    border: 1px solid transparent;
+    overflow: hidden;
+    transition:
+      border-color 0.35s var(--ease-enter),
+      box-shadow 0.45s var(--ease-enter);
+    z-index: 1;
+  }
+
+  /* Estado activo (por scroll) */
+  .lucien-card.is-active .lucien-card__inner {
+    border-color: var(--accent-blue-border);
+    box-shadow:
+      0 0 0 1px var(--accent-blue-glow),
+      0 0 48px var(--accent-blue-glow),
+      inset 0 0 60px var(--accent-blue-inset);
+  }
+
+  /* Hover en desktop */
+  @media (hover: hover) and (pointer: fine) {
+    .lucien-card:hover {
+      transform: translateY(-0.5rem);
+    }
+    .lucien-card:hover .lucien-card__inner {
+      border-color: var(--accent-blue-border);
+      box-shadow:
+        0 0 0 1px var(--accent-blue-glow),
+        0 0 48px var(--accent-blue-glow),
+        inset 0 0 60px var(--accent-blue-inset);
+    }
+  }
+
+  /* Glow interno estilo lucien.com — emerge suavemente al activar/hover */
+  .lucien-card__glow {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -45%;
+    height: 85%;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 60%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(92, 156, 255, 0.42) 32%,
+      transparent 72%
+    );
+    opacity: 0;
+    transform: translateY(101%);
+    transition:
+      opacity 0.6s ease,
+      transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .lucien-card.is-active .lucien-card__glow {
+    opacity: 1;
+    transform: translateY(45%);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lucien-card:hover .lucien-card__glow {
+      opacity: 1;
+      transform: translateY(45%);
+    }
+  }
+
+  /* Botón primario con rodillo óptico */
+  .lucien-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 4px;
+    background-color: var(--text-primary);
+    color: var(--bg-navy);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition:
+      transform 0.35s var(--ease-lucien),
+      background-color 0.3s ease,
+      box-shadow 0.4s var(--ease-lucien);
+  }
+
+  .lucien-btn__mask {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.4;
+  }
+
+  .lucien-btn__label {
+    display: inline-block;
+    text-shadow: 0 1.6em 0 currentColor;
+    transition: transform 0.55s var(--ease-lucien);
+    white-space: nowrap;
+  }
+
+  .lucien-btn--secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lucien-btn:hover {
+      transform: translateY(-3px);
+      background-color: var(--btn-hover-bg);
+      box-shadow: 0 0 40px -5px #4d85db;
+    }
+    .lucien-btn--secondary:hover {
+      background-color: rgba(92, 156, 255, 0.12);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px -5px rgba(92, 156, 255, 0.2);
+    }
+    .lucien-btn:hover .lucien-btn__label {
+      transform: translateY(-1.6em);
+    }
+  }
+
+  /* Link de navegación con flecha deslizante */
+  .lucien-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.35s var(--ease-lucien);
+  }
+
+  .lucien-nav-link__arrow {
+    display: inline-block;
+    transition: transform 0.35s var(--ease-lucien);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lucien-nav-link:hover {
+      color: var(--accent-blue);
+    }
+    .lucien-nav-link:hover .lucien-nav-link__arrow {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  /* Navbar pegajosa */
+  .lucien-navbar {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 50;
+    padding-block: 1.25rem;
+    transition: background-color 0.35s ease;
+  }
+
+  .lucien-navbar.is-scrolled {
+    background: linear-gradient(180deg, rgba(8, 13, 44, 0.92) 55%, rgba(8, 13, 44, 0) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Acordeón suave (sin animar height) */
+  .lucien-accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.55s var(--ease-accordion),
+      opacity 0.35s ease;
+  }
+
+  .lucien-accordion[data-open="true"] .lucien-accordion__panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .lucien-accordion__content {
+    overflow: hidden;
+  }
+
+  /* Indicador vertical de progreso de scroll */
+  .lucien-scroll-progress {
+    width: 1px;
+    height: 7.5rem;
+    background-color: var(--border-subtle);
+    overflow: hidden;
+  }
+
+  .lucien-scroll-progress__bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-blue);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  /* Ticker vertical monoespaciado */
+  .lucien-ticker {
+    height: 1.4rem;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+  }
+
+  .lucien-ticker__track {
+    display: flex;
+    flex-direction: column;
+    animation: var(--animate-ticker);
+  }
+
+  .lucien-ticker__track span {
+    height: 1.4rem;
+    line-height: 1.4rem;
+    white-space: nowrap;
+  }
+
+  /* Diagrama de flujo centrado */
+  .lucien-flow-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lucien-ambient-orb {
+    position: absolute;
+    width: min(32rem, 80vw);
+    aspect-ratio: 3 / 1;
+    border-radius: 999px;
+    background: radial-gradient(circle, #5c9cff 0%, #7089c0 60%, transparent 100%);
+    opacity: 0.45;
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .lucien-flow-svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .lucien-beam {
+    stroke: #5c9cff;
+    stroke-width: 1.75;
+    stroke-dasharray: 48 260;
+    stroke-dashoffset: 308;
+    animation: var(--animate-beam);
+  }
+
+  .lucien-beam--delay {
+    animation-delay: 1.4s;
+  }
+
+  /* Visually hidden estándar */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Text balance para titulares */
+  .text-balance { text-wrap: balance; }
+
+  /* Lead text */
+  .lucien-lead {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 60ch;
+    margin-inline: auto;
+  }
+
+  .lucien-mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes counter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lucien-shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes lucien-ticker-roll {
+  0%, 26%   { transform: translateY(0); }
+  33%, 59%  { transform: translateY(-1.4rem); }
+  66%, 92%  { transform: translateY(-2.8rem); }
+  100%      { transform: translateY(-4.2rem); }
+}
+
+@keyframes lucien-beam-travel {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Accesibilidad obligatoria
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .lucien-gradient-wipe {
+    animation: none;
+    background-position: 0 center;
+  }
+  .lucien-card,
+  .lucien-btn,
+  .lucien-btn__label,
+  .lucien-nav-link__arrow,
+  .lucien-accordion__panel,
+  .lucien-ticker__track,
+  .lucien-beam {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lucien-beam {
+    stroke-dasharray: none;
+  }
+}
+
+/* ==========================================================================
+   FOCUS VISIBLE — Accesibilidad
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SELECTION
+   ========================================================================== */
+
+::selection {
+  background: rgba(92, 156, 255, 0.3);
+  color: var(--text-primary);
+}

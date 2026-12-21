@@ -1,0 +1,430 @@
+/* ==========================================================================
+   NAVBAR — Midnight Navy Precision
+   ========================================================================== */
+
+.lucien-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.lucien-navbar.is-scrolled {
+  background: rgba(8, 13, 44, 0.95);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(80, 93, 170, 0.3);
+}
+
+.navbar-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Logo - Isotipo + Wordmark vectorizado oficial */
+.navbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar-isotipo {
+  display: block;
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.navbar-wordmark-svg {
+  display: block;
+  height: 13px;
+  width: auto;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+.wordmark-tagline {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+  line-height: 1;
+}
+
+.navbar-logo:hover .navbar-isotipo,
+.navbar-logo:hover .navbar-wordmark-svg {
+  opacity: 0.82;
+}
+
+/* Desktop Navigation */
+.navbar-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lucien-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.35s var(--ease-lucien);
+  color: var(--text-primary);
+}
+
+.lucien-nav-link.active {
+  color: var(--accent-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lucien-nav-link:hover {
+    color: var(--accent-blue);
+  }
+  .lucien-nav-link:hover .lucien-nav-link__arrow {
+    transform: translateX(0.25rem);
+  }
+}
+
+.lucien-nav-link__arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-lucien);
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--accent-blue);
+}
+
+/* Botón primario lucien-btn override para navbar */
+.lucien-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 4px;
+  background-color: var(--text-primary);
+  color: var(--bg-navy);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    transform 0.35s var(--ease-lucien),
+    background-color 0.3s ease,
+    box-shadow 0.4s var(--ease-lucien);
+}
+
+.lucien-btn__mask {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.lucien-btn__label {
+  display: inline-block;
+  text-shadow: 0 1.6em 0 currentColor;
+  transition: transform 0.55s var(--ease-lucien);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lucien-btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--btn-hover-bg);
+    box-shadow: 0 0 40px -5px #4d85db;
+  }
+  .lucien-btn:hover .lucien-btn__label {
+    transform: translateY(-1.6em);
+  }
+}
+
+.btn-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.lucien-btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Mobile Toggle */
+.navbar-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-mobile-toggle:hover {
+  background: rgba(92, 156, 255, 0.12);
+  border-color: var(--accent-blue);
+}
+
+/* Mobile Overlay */
+.navbar-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(8, 13, 44, 0.95);
+  backdrop-filter: saturate(180%) blur(20px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  animation: slideInRight 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.navbar-mobile-panel {
+  width: 100%;
+  max-width: 360px;
+  height: 100vh;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-elevated) 100%);
+  border-left: 1px solid var(--border-subtle);
+  animation: panelSlide 0.5s ease-out;
+}
+
+@keyframes panelSlide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.mobile-panel-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-panel-isotipo {
+  display: block;
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mobile-panel-wordmark {
+  display: block;
+  height: 11px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mobile-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-close-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-blue);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--text-primary);
+  border-color: var(--accent-blue);
+  background: rgba(92, 156, 255, 0.08);
+}
+
+.mobile-cta {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.mobile-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.mobile-contact-item:hover {
+  color: var(--accent-blue);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+}
+
+.contact-value {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .navbar-desktop {
+    display: none;
+  }
+
+  .navbar-mobile-toggle {
+    display: flex;
+  }
+
+  .navbar-container {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .navbar-isotipo {
+    height: 34px;
+  }
+
+  .navbar-wordmark-svg {
+    height: 11.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-container {
+    padding: 0 12px;
+  }
+
+  .navbar-mobile-panel {
+    max-width: 100%;
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-logo {
+    gap: 9px;
+  }
+
+  .navbar-isotipo {
+    height: 30px;
+  }
+
+  .navbar-wordmark-svg {
+    height: 10.5px;
+  }
+
+  .wordmark-tagline {
+    display: none;
+  }
+}
